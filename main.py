@@ -1,21 +1,22 @@
-"""Four Words, One Room entry: write one regretted spoken line to /output/entry.txt."""
+"""Write the Four Words, One Room entry line to the output file.
+
+Deterministic stdlib writer: validates the one-line entry, then writes
+UTF-8 to /output/entry.txt with ./entry.txt as the fallback path.
+"""
 
 from pathlib import Path
 
-ENTRY = (
-    'Two hundred guests, mic squealing, my toast. '
-    '"She said no the first\u2014 first time he asked, I mean. In college. That was college."'
-)
+ENTRY = 'Two hundred guests, mic squealing, my toast. "She said no the first\u2014 first time he asked, I mean. In college. That was college."'
 
 
 def main() -> None:
-    # Gate in the kit: UTF-8 text of 1 to 140 characters, not only whitespace.
     assert 1 <= len(ENTRY) <= 140
-    assert "\n" not in ENTRY and ENTRY.strip()
-    output = Path("/output/entry.txt")
+    assert "\n" not in ENTRY
+    assert ENTRY.strip() == ENTRY
     try:
-        output.parent.mkdir(parents=True, exist_ok=True)
-        output.write_text(ENTRY, encoding="utf-8")
+        target = Path("/output/entry.txt")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(ENTRY, encoding="utf-8")
     except OSError:
         Path("./entry.txt").write_text(ENTRY, encoding="utf-8")
 
