@@ -3,8 +3,8 @@
 from pathlib import Path
 
 ENTRY = (
-    'I opened the boardroom door mid-presentation; every head turned. '
-    '"Sorry\u2014 wrong room, I just\u2014 oh no. This is the layoff meeting, isn\'t it."'
+    'Two hundred guests, mic squealing, my toast. '
+    '"She said no the first\u2014 first time he asked, I mean. In college. That was college."'
 )
 
 
